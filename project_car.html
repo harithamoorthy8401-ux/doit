@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier — Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Newsreader', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #F8F9FB; }
+
+    @keyframes auraFadeInUp {
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes aura-gradient-move {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes drawLine {
+      0% { stroke-dashoffset: 1000; }
+      40% { stroke-dashoffset: 0; }
+      60% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -1000; }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 6px rgba(99,102,241,0.4); }
+      50% { box-shadow: 0 0 16px rgba(99,102,241,0.7); }
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .aura-fade-in { animation: auraFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .aura-delay-100 { animation-delay: 100ms; }
+    .aura-delay-200 { animation-delay: 200ms; }
+    .aura-delay-300 { animation-delay: 300ms; }
+    .aura-delay-400 { animation-delay: 400ms; }
+    .aura-delay-500 { animation-delay: 500ms; }
+    .aura-delay-700 { animation-delay: 700ms; }
+
+    .scroll-enter {
+      opacity: 0; transform: translateY(24px) scale(0.98); filter: blur(4px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-enter-active { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+    .gradient-text {
+      background: linear-gradient(to bottom right, #6366F1, #A855F7, #EC4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: aura-gradient-move 4s ease infinite;
+    }
+
+    .nav-glass {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+    }
+    .nav-glass:hover { box-shadow: 0 4px 25px rgba(0,0,0,0.06); }
+
+    .card-shadow { box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .card-shadow:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+
+    .btn-primary {
+      background: #0F172A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px 0 rgba(0,0,0,0.25);
+      transition: all 150ms ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px 0 rgba(0,0,0,0.35);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid rgb(229 231 235 / 0.8);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      transition: all 150ms ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #F8F9FB 0%, #EEF0FF 50%, #FDF2F8 100%);
+    }
+
+    .img-shine {
+      position: relative; overflow: hidden;
+    }
+    .img-shine::after {
+      content: '';
+      position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.6s ease;
+    }
+    .img-shine:hover::after { left: 100%; }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .testimonial-card {
+      transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+
+    .gallery-item {
+      transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+
+    .mobile-menu {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-menu.open { max-height: 400px; }
+
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 100;
+      background: #0F172A; color: #fff; padding: 1rem 1.5rem;
+      border-radius: 1rem; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="font-sans text-slate-900 antialiased">
+
+  <!-- Background Blobs -->
+  <div class="blob w-96 h-96 bg-indigo-200 top-0 -left-48" style="position:fixed;"></div>
+  <div class="blob w-80 h-80 bg-purple-200 top-1/3 -right-40" style="position:fixed;"></div>
+  <div class="blob w-72 h-72 bg-pink-200 bottom-0 left-1/3" style="position:fixed;"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl">
+    <div class="nav-glass rounded-full px-3 py-2 flex items-center justify-between transition-all duration-300">
+      <a href="#" class="flex items-center gap-2 pl-3">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center">
+          <span class="text-white font-semibold text-sm">A</span>
+        </div>
+        <span class="font-serif text-lg font-medium tracking-tight">Atelier</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="#about" class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-150 rounded-full hover:bg-slate-100/60">About</a>
+        <a href="#work" class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-150 rounded-full hover:bg-slate-100/60">Work</a>
+        <a href="#services" class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-150 rounded-full hover:bg-slate-100/60">Services</a>
+        <a href="#testimonials" class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-150 rounded-full hover:bg-slate-100/60">Testimonials</a>
+        <a href="#contact" class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-150 rounded-full hover:bg-slate-100/60">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden sm:inline-flex btn-primary px-5 py-2.5 rounded-full text-sm font-medium">Get in Touch</a>
+        <button id="mobileToggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100/60 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5 text-slate-600"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu mt-2 nav-glass rounded-2xl px-4 py-2">
+      <a href="#about" class="block px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-900 rounded-xl hover:bg-slate-100/60 transition-colors">About</a>
+      <a href="#work" class="block px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-900 rounded-xl hover:bg-slate-100/60 transition-colors">Work</a>
+      <a href="#services" class="block px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-900 rounded-xl hover:bg-slate-100/60 transition-colors">Services</a>
+      <a href="#testimonials" class="block px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-900 rounded-xl hover:bg-slate-100/60 transition-colors">Testimonials</a>
+      <a href="#contact" class="block px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-900 rounded-xl hover:bg-slate-100/60 transition-colors">Contact</a>
+      <div class="px-4 py-3">
+        <a href="#contact" class="btn-primary px-5 py-2.5 rounded-full text-sm font-medium inline-flex">Get in Touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-bg relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 pt-40 pb-20 lg:pt-48 lg:pb-32 text-center relative z-10">
+      <div class="aura-fade-in inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm border border-gray-200/60 mb-8">
+        <span class="w-2 h-2 rounded-full bg-emerald-500" style="animation: pulse-glow 2s infinite;"></span>
+        <span class="text-sm font-medium text-slate-600">Available for new projects</span>
+      </div>
+
+      <h1 class="aura-fade-in aura-delay-100 font-serif text-5xl md:text-6xl lg:text-8xl font-normal leading-[1.1] tracking-tight max-w-5xl mx-auto mb-6">
+        We craft <span class="gradient-text">digital</span><br>experiences that matter
+      </h1>
+
+      <p class="aura-fade-in aura-delay-200 font-serif text-xl md:text-2xl text-slate-500 font-normal leading-relaxed max-w-2xl mx-auto mb-10">
+        A creative studio specializing in brand identity, web design, and digital strategy for forward-thinking companies.
+      </p>
+
+      <div class="aura-fade-in aura-delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="#work" class="btn-primary px-8 py-4 rounded-full text-base font-medium inline-flex items-center gap-2">
+          View Our Work
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#about" class="btn-secondary px-8 py-4 rounded-full text-base font-medium inline-flex items-center gap-2">
+          <i data-lucide="play-circle" class="w-5 h-5"></i>
+          Watch Showreel
+        </a>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="aura-fade-in aura-delay-500 max-w-5xl mx-auto">
+        <div class="img-shine rounded-3xl overflow-hidden" style="box-shadow: rgba(255,255,255,0.1) 0px 1px 1px 0px inset, rgba(50,50,93,0.25) 0px 50px 100px -20px, rgba(0,0,0,0.3) 0px 30px 60px -30px;">
+          <img src="https://picsum.photos/seed/atelier-hero-studio/1200/680.jpg" alt="Creative studio workspace" class="w-full h-auto object-cover" loading="eager">
+        </div>
+      </div>
+
+      <!-- Trusted By -->
+      <div class="aura-fade-in aura-delay-700 mt-16">
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-widest mb-6">Trusted by innovative brands</p>
+        <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 opacity-40">
+          <span class="font-serif text-2xl font-medium text-slate-900">Spotify</span>
+          <span class="font-serif text-2xl font-medium text-slate-900">Airbnb</span>
+          <span class="font-serif text-2xl font-medium text-slate-900">Stripe</span>
+          <span class="font-serif text-2xl font-medium text-slate-900">Notion</span>
+          <span class="font-serif text-2xl font-medium text-slate-900">Linear</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 lg:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div class="scroll-enter">
+          <div class="relative">
+            <img src="https://picsum.photos/seed/atelier-team-photo/600/750.jpg" alt="Our creative team" class="w-full rounded-3xl object-cover" style="box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+            <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl p-5 card-shadow">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+                  <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <p class="text-2xl font-serif font-medium">12+</p>
+                  <p class="text-sm text-slate-500">Years of craft</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-enter" style="transition-delay: 150ms;">
+          <span class="text-xs font-medium text-indigo-500 uppercase tracking-widest mb-4 block">About Us</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-normal leading-[1.1] tracking-tight mb-6">
+            Design with purpose,<br>build with precision
+          </h2>
+          <p class="text-lg text-slate-500 leading-relaxed mb-6">
+            Founded in 2012, Atelier is a multidisciplinary creative studio based in San Francisco. We believe that great design is invisible — it simply works.
+          </p>
+          <p class="text-lg text-slate-500 leading-relaxed mb-8">
+            Our team of designers, developers, and strategists work closely together to create digital products that are both beautiful and functional.
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 mb-8">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="palette" class="w-4 h-4 text-indigo-500"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium mb-1">Brand Design</p>
+                <p class="text-xs text-slate-400">Identity & visual systems</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="code-2" class="w-4 h-4 text-purple-500"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium mb-1">Development</p>
+                <p class="text-xs text-slate-400">Web & mobile apps</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-pink-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="megaphone" class="w-4 h-4 text-pink-500"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium mb-1">Strategy</p>
+                <p class="text-xs text-slate-400">Growth & marketing</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="camera" class="w-4 h-4 text-emerald-500"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium mb-1">Photography</p>
+                <p class="text-xs text-slate-400">Product & lifestyle</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-primary px-6 py-3 rounded-full text-sm font-medium inline-flex items-center gap-2">
+            Learn More
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 relative">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="scroll-enter bg-white rounded-3xl p-8 md:p-12 card-shadow border border-gray-200/60">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <p class="text-4xl md:text-5xl font-serif font-medium gradient-text counter" data-target="240">0</p>
+            <p class="text-sm text-slate-500 mt-2">Projects Delivered</p>
+          </div>
+          <div class="text-center">
+            <p class="text-4xl md:text-5xl font-serif font-medium gradient-text counter" data-target="85">0</p>
+            <p class="text-sm text-slate-500 mt-2">Happy Clients</p>
+          </div>
+          <div class="text-center">
+            <p class="text-4xl md:text-5xl font-serif font-medium gradient-text counter" data-target="18">0</p>
+            <p class="text-sm text-slate-500 mt-2">Team Members</p>
+          </div>
+          <div class="text-center">
+            <p class="text-4xl md:text-5xl font-serif font-medium gradient-text counter" data-target="12">0</p>
+            <p class="text-sm text-slate-500 mt-2">Awards Won</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work / Portfolio Section -->
+  <section id="work" class="py-24 lg:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="scroll-enter text-center mb-16">
+        <span class="text-xs font-medium text-indigo-500 uppercase tracking-widest mb-4 block">Selected Work</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-normal leading-[1.1] tracking-tight mb-4">
+          Projects we're proud of
+        </h2>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto">
+          A curated selection of our recent work across branding, web design, and digital products.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="scroll-enter flex justify-center gap-2 mb-12 flex-wrap">
+        <button class="filter-btn active px-5 py-2 rounded-full text-sm font-medium transition-all duration-200" data-filter="all">All</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-200" data-filter="branding">Branding</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-200" data-filter="web">Web Design</button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-200" data-filter="product">Product</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid md:grid-cols-2 gap-6" id="galleryGrid">
+        <!-- Project 1 -->
+        <div class="scroll-enter gallery-item rounded-3xl overflow-hidden bg-white card-shadow border border-gray-200/60 group" data-category="branding">
+          <div class="overflow-hidden">
+            <img src="https://picsum.photos/seed/project-brand-luxe/700/500.jpg" alt="Luxe Brand Identity" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-indigo-500 uppercase tracking-wider">Branding</span>
+              <span class="text-xs text-slate-400">2024</span>
+            </div>
+            <h3 class="font-serif text-xl font-medium mb-2">Luxe — Brand Identity</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Complete brand system for a luxury fashion retailer, including logo, typography, and packaging design.</p>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="scroll-enter gallery-item rounded-3xl overflow-hidden bg-white card-shadow border border-gray-200/60 group" data-category="web" style="transition-delay: 100ms;">
+          <div class="overflow-hidden">
+            <img src="https://picsum.photos/seed/project-web-fintech/700/500.jpg" alt="Fintech Platform" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-purple-500 uppercase tracking-wider">Web Design</span>
+              <span class="text-xs text-slate-400">2024</span>
+            </div>
+            <h3 class="font-serif text-xl font-medium mb-2">NovaPay — Fintech Platform</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Responsive web application for a next-generation payment platform with complex data visualization.</p>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="scroll-enter gallery-item rounded-3xl overflow-hidden bg-white card-shadow border border-gray-200/60 group" data-category="product">
+          <div class="overflow-hidden">
+            <img src="https://picsum.photos/seed/project-product-health/700/500.jpg" alt="Health App" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-emerald-500 uppercase tracking-wider">Product</span>
+              <span class="text-xs text-slate-400">2023</span>
+            </div>
+            <h3 class="font-serif text-xl font-medium mb-2">Vitalis — Health App</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">End-to-end product design for a wellness tracking app with AI-powered insights and habit building.</p>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="scroll-enter gallery-item rounded-3xl overflow-hidden bg-white card-shadow border border-gray-200/60 group" data-category="branding" style="transition-delay: 100ms;">
+          <div class="overflow-hidden">
+            <img src="https://picsum.photos/seed/project-brand-coffee/700/500.jpg" alt="Coffee Brand" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-indigo-500 uppercase tracking-wider">Branding</span>
+              <span class="text-xs text-slate-400">2023</span>
+            </div>
+            <h3 class="font-serif text-xl font-medium mb-2">Ritual — Coffee Co.</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Artisanal coffee brand identity including packaging, environmental design, and digital presence.</p>
+          </div>
+        </div>
+
+        <!-- Project 5 (Wide) -->
+        <div class="scroll-enter gallery-item md:col-span-2 rounded-3xl overflow-hidden bg-white card-shadow border border-gray-200/60 group" data-category="web">
+          <div class="grid md:grid-cols-2">
+            <div class="overflow-hidden">
+              <img src="https://picsum.photos/seed/project-web-architecture/700/500.jpg" alt="Architecture Firm" class="w-full h-72 md:h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="p-8 md:p-10 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-purple-500 uppercase tracking-wider">Web Design</span>
+                <span class="text-xs text-slate-400">2023</span>
+              </div>
+              <h3 class="font-serif text-2xl md:text-3xl font-medium mb-3">Forma — Architecture Studio</h3>
+              <p class="text-base text-slate-500 leading-relaxed mb-6">An immersive portfolio website for a leading architecture firm, featuring 3D walkthroughs and interactive project galleries.</p>
+              <a href="#" class="text-sm font-medium text-indigo-500 inline-flex items-center gap-1 hover:gap-2 transition-all duration-200">
+                View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-24 lg:py-32 relative" style="background: linear-gradient(180deg, #F8F9FB 0%, #EEF2FF 50%, #F8F9FB 100%);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="scroll-enter text-center mb-16">
+        <span class="text-xs font-medium text-indigo-500 uppercase tracking-widest mb-4 block">What We Do</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-normal leading-[1.1] tracking-tight mb-4">
+          Services tailored to your vision
+        </h2>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto">
+          From concept to launch, we provide end-to-end creative solutions.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service 1 -->
+        <div class="scroll-enter bg-white rounded-3xl p-8 card-shadow border border-gray-200/60 transition-all duration-300 hover:-translate-y-1 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="pen-tool" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-serif text-xl font-medium mb-3">Brand Identity</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-6">Logo design, visual identity systems, brand guidelines, and strategic positioning that sets you apart.</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Logo Design</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Brand Guidelines</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Visual Systems</li>
+          </ul>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="scroll-enter bg-white rounded-3xl p-8 card-shadow border border-gray-200/60 transition-all duration-300 hover:-translate-y-1 group" style="transition-delay: 100ms;">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="layout" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-serif text-xl font-medium mb-3">Web Design</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-6">Pixel-perfect responsive websites that convert visitors into customers and tell your story beautifully.</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>UI/UX Design</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Responsive Design</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Motion Design</li>
+          </ul>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="scroll-enter bg-white rounded-3xl p-8 card-shadow border border-gray-200/60 transition-all duration-300 hover:-translate-y-1 group" style="transition-delay: 200ms;">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="smartphone" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-serif text-xl font-medium mb-3">Product Design</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-6">User-centered product design from research to high-fidelity prototypes for web and mobile applications.</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>User Research</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Prototyping</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Design Systems</li>
+          </ul>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="scroll-enter bg-white rounded-3xl p-8 card-shadow border border-gray-200/60 transition-all duration-300 hover:-translate-y-1 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="code" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-serif text-xl font-medium mb-3">Development</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-6">Clean, performant front-end development that brings designs to life with modern technologies.</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>React / Next.js</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>CMS Integration</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Performance</li>
+          </ul>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="scroll-enter bg-white rounded-3xl p-8 card-shadow border border-gray-200/60 transition-all duration-300 hover:-translate-y-1 group" style="transition-delay: 100ms;">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-serif text-xl font-medium mb-3">Digital Strategy</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-6">Data-driven strategies that align your digital presence with business goals and drive measurable results.</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>SEO Strategy</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Analytics</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Conversion</li>
+          </ul>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="scroll-enter bg-white rounded-3xl p-8 card-shadow border border-gray-200/60 transition-all duration-300 hover:-translate-y-1 group" style="transition-delay: 200ms;">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="video" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-serif text-xl font-medium mb-3">Motion & Video</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-6">Captivating motion graphics and video production that bring your brand story to life across all channels.</p>
+          <ul class="space-y-2">
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Animation</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Video Production</li>
+            <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Micro-interactions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="py-24 lg:py-32 relative">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="scroll-enter text-center mb-16">
+        <span class="text-xs font-medium text-indigo-500 uppercase tracking-widest mb-4 block">Our Process</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-normal leading-[1.1] tracking-tight">
+          How we bring ideas to life
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="scroll-enter text-center group">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-50 flex items-center justify-center mx-auto mb-5 group-hover:bg-indigo-100 transition-colors duration-300 relative">
+            <span class="text-2xl font-serif font-medium gradient-text">01</span>
+            <div class="hidden md:block absolute top-1/2 left-full w-full h-px bg-gradient-to-r from-indigo-200 to-transparent -translate-y-1/2"></div>
+          </div>
+          <h4 class="text-base font-medium mb-2">Discover</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">We learn about your goals, audience, and competitive landscape.</p>
+        </div>
+        <div class="scroll-enter text-center group" style="transition-delay: 100ms;">
+          <div class="w-16 h-16 rounded-2xl bg-purple-50 flex items-center justify-center mx-auto mb-5 group-hover:bg-purple-100 transition-colors duration-300 relative">
+            <span class="text-2xl font-serif font-medium gradient-text">02</span>
+            <div class="hidden md:block absolute top-1/2 left-full w-full h-px bg-gradient-to-r from-purple-200 to-transparent -translate-y-1/2"></div>
+          </div>
+          <h4 class="text-base font-medium mb-2">Define</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">We establish strategy, mood, and creative direction together.</p>
+        </div>
+        <div class="scroll-enter text-center group" style="transition-delay: 200ms;">
+          <div class="w-16 h-16 rounded-2xl bg-pink-50 flex items-center justify-center mx-auto mb-5 group-hover:bg-pink-100 transition-colors duration-300 relative">
+            <span class="text-2xl font-serif font-medium gradient-text">03</span>
+            <div class="hidden md:block absolute top-1/2 left-full w-full h-px bg-gradient-to-r from-pink-200 to-transparent -translate-y-1/2"></div>
+          </div>
+          <h4 class="text-base font-medium mb-2">Design</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">We craft every detail through iterative design and feedback.</p>
+        </div>
+        <div class="scroll-enter text-center group" style="transition-delay: 300ms;">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center mx-auto mb-5 group-hover:bg-emerald-100 transition-colors duration-300">
+            <span class="text-2xl font-serif font-medium gradient-text">04</span>
+          </div>
+          <h4 class="text-base font-medium mb-2">Deliver</h4>
+          <p class="text-sm text-slate-500 leading-relaxed">We launch, measure, and optimize for lasting impact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-24 lg:py-32 relative" style="background: #0F172A;">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="scroll-enter text-center mb-16">
+        <span class="text-xs font-medium text-indigo-400 uppercase tracking-widest mb-4 block">Testimonials</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-normal leading-[1.1] tracking-tight text-white mb-4">
+          What our clients say
+        </h2>
+        <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+          Don't just take our word for it — hear from the people we've worked with.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Testimonial 1 -->
+        <div class="scroll-enter testimonial-card rounded-3xl p-8 border border-white/10" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(2px);">
+          <div class="flex items-center gap-1 mb-6">
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          </div>
+          <p class="text-base text-slate-300 leading-relaxed mb-8">"Atelier transformed our entire brand presence. The attention to detail and strategic thinking behind every design decision was remarkable. Our conversion rate increased by 40%."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/person-sarah/80/80.jpg" alt="Sarah Chen" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium text-white">Sarah Chen</p>
+              <p class="text-xs text-slate-400">CEO, NovaPay</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="scroll-enter testimonial-card rounded-3xl p-8 border border-white/10" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(2px); transition-delay: 100ms;">
+          <div class="flex items-center gap-1 mb-6">
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          </div>
+          <p class="text-base text-slate-300 leading-relaxed mb-8">"Working with Atelier felt like having an extension of our own team. They truly understood our vision and elevated it beyond what we imagined. The final product speaks for itself."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/person-marcus/80/80.jpg" alt="Marcus Rivera" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium text-white">Marcus Rivera</p>
+              <p class="text-xs text-slate-400">Founder, Ritual Coffee</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="scroll-enter testimonial-card rounded-3xl p-8 border border-white/10" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(2px); transition-delay: 200ms;">
+          <div class="flex items-center gap-1 mb-6">
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          </div>
+          <p class="text-base text-slate-300 leading-relaxed mb-8">"The level of craft in every pixel is unmatched. Atelier delivered a website that not only looks stunning but performs exceptionally. They're our go-to creative partner."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/person-emma/80/80.jpg" alt="Emma Larsson" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <p class="text-sm font-medium text-white">Emma Larsson</p>
+              <p class="text-xs text-slate-400">Director, Forma Studio</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Image Section -->
+  <section class="py-24 lg:py-32 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="scroll-enter grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-xs font-medium text-indigo-500 uppercase tracking-widest mb-4 block">Ready to start?</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-normal leading-[1.1] tracking-tight mb-6">
+            Let's create something extraordinary together
+          </h2>
+          <p class="text-lg text-slate-500 leading-relaxed mb-8">
+            Whether you're launching a new brand or refreshing an existing one, we'd love to hear about your project. Every great collaboration starts with a conversation.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#contact" class="btn-primary px-8 py-4 rounded-full text-base font-medium inline-flex items-center justify-center gap-2">
+              Start a Project
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:hello@atelier.studio" class="btn-secondary px-8 py-4 rounded-full text-base font-medium inline-flex items-center justify-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              hello@atelier.studio
+            </a>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <img src="https://picsum.photos/seed/cta-image-one/400/500.jpg" alt="Creative work" class="gallery-item rounded-2xl w-full h-64 object-cover">
+          <img src="https://picsum.photos/seed/cta-image-two/400/500.jpg" alt="Design process" class="gallery-item rounded-2xl w-full h-64 object-cover mt-8">
+          <img src="https://picsum.photos/seed/cta-image-three/400/500.jpg" alt="Team collaboration" class="gallery-item rounded-2xl w-full h-64 object-cover -mt-8">
+          <img src="https://picsum.photos/seed/cta-image-four/400/500.jpg" alt="Final product" class="gallery-item rounded-2xl w-full h-64 object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 lg:py-32 relative" style="background: linear-gradient(180deg, #F8F9FB 0%, #EEF2FF 100%);">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="scroll-enter text-center mb-16">
+        <span class="text-xs font-medium text-indigo-500 uppercase tracking-widest mb-4 block">Get in Touch</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-normal leading-[1.1] tracking-tight mb-4">
+          Tell us about your project
+        </h2>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto">
+          Fill out the form below and we'll get back to you within 24 hours.
+        </p>
+      </div>
+
+      <div class="scroll-enter bg-white rounded-3xl p-8 md:p-12 card-shadow border border-gray-200/60">
+        <form id="contactForm" class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">First Name</label>
+              <input type="text" placeholder="John" required class="w-full px-4 py-3 rounded-xl border border-gray-200/80 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-300 transition-all duration-200 placeholder:text-slate-400">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Last Name</label>
+              <input type="text" placeholder="Doe" required class="w-full px-4 py-3 rounded-xl border border-gray-200/80 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-300 transition-all duration-200 placeholder:text-slate-400">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+            <input type="email" placeholder="john@company.com" required class="w-full px-4 py-3 rounded-xl border border-gray-200/80 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-300 transition-all duration-200 placeholder:text-slate-400">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">Service Interested In</label>
+            <select required class="w-full px-4 py-3 rounded-xl border border-gray-200/80 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-300 transition-all duration-200 text-slate-600 appearance-none" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22></polyline></svg>'); background-repeat: no-repeat; background-position: right 1rem center;">
+              <option value="" disabled selected>Select a service</option>
+              <option>Brand Identity</option>
+              <option>Web Design</option>
+              <option>Product Design</option>
+              <option>Development</option>
+              <option>Digital Strategy</option>
+              <option>Motion & Video</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">Project Budget</label>
+            <select class="w-full px-4 py-3 rounded-xl border border-gray-200/80 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-300 transition-all duration-200 text-slate-600 appearance-none" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22></polyline></svg>'); background-repeat: no-repeat; background-position: right 1rem center;">
+              <option value="" disabled selected>Select a range</option>
+              <option>$5k - $15k</option>
+              <option>$15k - $30k</option>
+              <option>$30k - $50k</option>
+              <option>$50k+</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2">Tell us about your project</label>
+            <textarea rows="5" placeholder="Describe your project, goals, and timeline..." required class="w-full px-4 py-3 rounded-xl border border-gray-200/80 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-300 transition-all duration-200 placeholder:text-slate-400 resize-none"></textarea>
+          </div>
+          <div class="flex items-center justify-between flex-wrap gap-4">
+            <p class="text-xs text-slate-400">We'll respond within 24 hours. No spam, ever.</p>
+            <button type="submit" class="btn-primary px-8 py-3.5 rounded-full text-sm font-medium inline-flex items-center gap-2">
+              Send Message
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 relative" style="background: #0F172A;">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-12 mb-16">
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center">
+              <span class="text-white font-semibold text-sm">A</span>
+            </div>
+            <span class="font-serif text-lg font-medium text-white tracking-tight">Atelier</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-6">Crafting digital experiences that matter since 2012.</p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/30 transition-all duration-200">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/30 transition-all duration-200">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/30 transition-all duration-200">
+              <i data-lucide="dribbble" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/30 transition-all duration-200">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-medium text-white mb-4">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Brand Identity</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Web Design</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Product Design</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Development</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Strategy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-medium text-white mb-4">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">About</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Careers</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Blog</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Press</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-white transition-colors duration-150">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-medium text-white mb-4">Contact</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2 text-sm text-slate-400">
+              <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+              123 Design Street<br>San Francisco, CA 94102
+            </li>
+            <li class="flex items-center gap-2 text-sm text-slate-400">
+              <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i>
+              hello@atelier.studio
+            </li>
+            <li class="flex items-center gap-2 text-sm text-slate-400">
+              <i data-lucide="phone" class="w-4 h-4 flex-shrink-0"></i>
+              +1 (415) 555-0123
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-slate-500">© 2024 Atelier Studio. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-xs text-slate-500 hover:text-slate-300 transition-colors duration-150">Privacy Policy</a>
+          <a href="#" class="text-xs text-slate-500 hover:text-slate-300 transition-colors duration-150">Terms of Service</a>
+          <a href="#" class="text-xs text-slate-500 hover:text-slate-300 transition-colors duration-150">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="fixed bottom-8 left-8 w-11 h-11 rounded-full bg-white card-shadow border border-gray-200/60 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:-translate-y-1 transition-all duration-300 opacity-0 pointer-events-none z-50" style="box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+    <i data-lucide="chevron-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+        <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+      </div>
+      <div>
+        <p class="text-sm font-medium">Message sent!</p>
+        <p class="text-xs text-slate-400">We'll get back to you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let menuOpen = false;
+
+    mobileToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Scroll-triggered animations
+    const scrollElements = document.querySelectorAll('.scroll-enter');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('scroll-enter-active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    scrollElements.forEach(el => observer.observe(el));
+
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          let current = 0;
+          const increment = target / 60;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            el.textContent = Math.floor(current) + '+';
+          }, 25);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(c => counterObserver.observe(c));
+
+    // Portfolio Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('#galleryGrid > div');
+
+    function updateFilterStyles() {
+      filterBtns.forEach(btn => {
+        if (btn.classList.contains('active')) {
+          btn.style.background = '#0F172A';
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.background = '#FFFFFF';
+          btn.style.color = '#64748B';
+          btn.style.border = '1px solid rgb(229 231 235 / 0.8)';
+        }
+      });
+    }
+    updateFilterStyles();
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateFilterStyles();
+
+        const filter = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = '';
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(16px) scale(0.98)';
+            requestAnimationFrame(() => {
+              item.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+              item.style.opacity = '1';
+              item.style.transform = 'translateY(0) scale(1)';
+            });
+          } else {
+            item.style.transition = 'all 0.3s ease';
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.95)';
+            setTimeout(() => { item.style.display = 'none'; }, 300);
+          }
+        });
+      });
+    });
+
+    // Contact Form
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Show toast
+      toast.classList.add('show');
+      // Reset form
+      contactForm.reset();
+      // Hide toast after 4s
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4000);
+    });
+
+    // Back to Top Button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) {
+        backToTop.style.opacity = '1';
+        backToTop.style.pointerEvents = 'auto';
+      } else {
+        backToTop.style.opacity = '0';
+        backToTop.style.pointerEvents = 'none';
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Navbar background on scroll
+    const nav = document.querySelector('nav > div');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(255,255,255,0.92)';
+      } else {
+        nav.style.background = 'rgba(255,255,255,0.82)';
+      }
+    });
+
+    // Re-initialize Lucide icons after dynamic changes
+    setTimeout(() => lucide.createIcons(), 100);
+  </script>
+</body>
+</html>
